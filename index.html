@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Florit — Buku Kas Toko Bunga</title>
+  <meta name="description" content="Pencatatan keuangan, HPP, dan scan struk otomatis (OCR) untuk toko bunga." />
+  <meta name="theme-color" content="#2D4A3A" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <!-- React (UMD builds, no bundler needed) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Tesseract.js: in-browser OCR, no server / API key required -->
+  <script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js" crossorigin></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FAF7F2;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    #root {
+      min-height: 100vh;
+    }
+    /* Simple splash while React/Babel parse on first load */
+    #boot-splash {
+      position: fixed;
+      inset: 0;
+      background: #2D4A3A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 9999;
+      transition: opacity 0.4s ease;
+    }
+    #boot-splash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #boot-splash .mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #3E5E4B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #4D6F58;
+    }
+    #boot-splash .title {
+      font-family: Georgia, serif;
+      color: #FAF7F2;
+      font-size: 22px;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="boot-splash">
+    <div class="mark">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAF7F2" stroke-width="1.6">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M12 16.5A4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 1 1 12 16.5z"></path>
+        <path d="M12 7.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5z"></path>
+      </svg>
+    </div>
+    <div class="title">Florit</div>
+  </div>
+
+  <div id="root"></div>
+
+  <script src="icons.js"></script>
+  <script src="app.compiled.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      setTimeout(function () {
+        var splash = document.getElementById("boot-splash");
+        if (splash) splash.classList.add("hide");
+      }, 250);
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
